@@ -14,6 +14,7 @@ import UiComponents from "./pages/Config/UiComponents"
 import Config from "./pages/Config"
 import LoanDetails from "./pages/Loan"
 import Dashboard from "./pages/Dashboard"
+import NextPayments from "./pages/NextPayments"
 import Timeline from "./pages/Timeline"
 import Login from "./pages/Login"
 
@@ -52,6 +53,7 @@ function App() {
               <Route path="config" element={<Config />} />
               <Route path="config/ui" element={<UiComponents />} />
               <Route path="timeline" element={<Timeline />} />
+              <Route path="next-payments" element={<NextPayments />} />
             </Route>
           </Route>
         </Routes>

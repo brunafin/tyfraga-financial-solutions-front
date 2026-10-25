@@ -2,6 +2,7 @@ import Section from "../../components/ui/Section";
 import DashboardItem from "./DashboardItem";
 import LoanPortfolioCard from "./LoanPortfolioCard";
 import SummaryMetricCard from "./SummaryMetricCard";
+import NextPaymentsList from "../../components/NextPaymentsList";
 import TimelineList from "../../components/TimelineList";
 import QueryError from "../../components/QueryError";
 import formatCentsToRealBRL from "../../utils/formatCentsToRealBRL";
@@ -95,19 +96,10 @@ const Dashboard = () => {
             {nextPayments.length > 0 ? (
               <div>
                 <h4 className={`${sectionTitleClass} mb-2`}>Próximos pagamentos</h4>
-                <ol>
-                  {nextPayments.map((item, index) => (
-                    <li key={`${item.date}-${item.customerName}-${index}`} className="border-b border-primary/10 py-2 list-row-text">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex min-w-0 flex-1 items-center gap-2">
-                          <span className="shrink-0 whitespace-nowrap">{new Date(item.date).toLocaleDateString()}</span>
-                          <span className="min-w-0 truncate">{item.customerName}</span>
-                        </div>
-                        <p className="shrink-0 whitespace-nowrap font-medium text-primary">{formatCentsToRealBRL(item.amount, false)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+                <NextPaymentsList items={nextPayments} />
+                <NavLink to="/next-payments" className="mt-4 flex justify-center rounded bg-primary/10 p-2 text-sm text-text underline sm:text-base">
+                  Ver todos
+                </NavLink>
               </div>
             ) : (
               <div className="mx-auto">
