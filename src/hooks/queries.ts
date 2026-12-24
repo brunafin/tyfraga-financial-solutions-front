@@ -15,6 +15,16 @@ import type { ICustomerListItem } from '../pages/Customers/types';
 import type { ITimelineItem } from '../pages/Dashboard';
 import { sortByNameIgnoringAccents } from '../utils/sortByNameIgnoringAccents';
 
+export interface INextPaymentItem {
+  id: number;
+  type: 'payment';
+  amount: number;
+  principal: number;
+  profit: number;
+  date: string;
+  customerName: string;
+}
+
 export interface ICustomerDetail {
   uuid: string;
   name: string;
@@ -129,11 +139,11 @@ export function useTimeline(limit?: number) {
 }
 
 export function useNextPayments(limit?: number) {
-  return useQueryWithLoader<ITimelineItem[]>({
+  return useQueryWithLoader<INextPaymentItem[]>({
     queryKey: queryKeys.nextPayments(limit),
     queryFn: async ({ signal }) => {
       const data = await DashboardService.getNextPayments({ limit }, signal);
-      return data.timeline as ITimelineItem[];
+      return data.timeline as INextPaymentItem[];
     },
   });
 }
