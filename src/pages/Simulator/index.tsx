@@ -554,7 +554,6 @@ const Simulator = () => {
                     <Button
                         size="full"
                         type="submit"
-                        variant="secondary"
                         className="mt-2"
                     >
                         Emprestar

@@ -19,7 +19,7 @@ const Nav = () => {
     };
 
     return (
-        <nav className="fixed bottom-0 left-0 z-40 h-20 w-full bg-primary p-3 md:h-full md:w-20">
+        <nav className="fixed bottom-0 left-0 z-40 w-full bg-primary px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:h-full md:w-20 md:pb-3">
             <ul className="flex md:flex-col gap-6 justify-around md:justify-start md:h-full">
                 <li>
                     <NavLink to="/" className={navItemClass(routeLocation === "/")}>

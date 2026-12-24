@@ -5,6 +5,16 @@ import './index.css';
 import App from './App.tsx';
 import { queryClient } from './lib/queryClient';
 
+const themeColor = getComputedStyle(document.documentElement)
+  .getPropertyValue('--primary')
+  .trim();
+
+if (themeColor) {
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', themeColor);
+}
+
 createRoot(document.getElementById('root')!).render(
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
