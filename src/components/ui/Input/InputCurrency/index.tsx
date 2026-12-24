@@ -1,11 +1,12 @@
 import { Controller } from "react-hook-form";
 
 type InputCurrencyProps = {
-  label: string;
+  label?: string;
   name: string;
   control: any;
   errors?: any;
   disabled?: boolean;
+  "aria-label"?: string;
 };
 
 const formatBRL = (value: number) =>
@@ -14,10 +15,17 @@ const formatBRL = (value: number) =>
     currency: "BRL",
   }).format((value || 0) / 100);
 
-const InputCurrency = ({ label, name, control, errors, disabled }: InputCurrencyProps) => {
+const InputCurrency = ({
+  label,
+  name,
+  control,
+  errors,
+  disabled,
+  "aria-label": ariaLabel,
+}: InputCurrencyProps) => {
   return (
     <label className={`flex w-full flex-col gap-2 ${disabled ? "opacity-50" : ""}`}>
-      <span className="input-label">{label}</span>
+      {label && <span className="input-label">{label}</span>}
 
       <Controller
         name={name}
@@ -29,6 +37,7 @@ const InputCurrency = ({ label, name, control, errors, disabled }: InputCurrency
           inputMode="decimal"
           data-form-field
           disabled={disabled}
+          aria-label={ariaLabel ?? label}
             value={formatBRL(field.value)}
             onChange={(e) => {
               const numbers = e.target.value.replace(/\D/g, "");

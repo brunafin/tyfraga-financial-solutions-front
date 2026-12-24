@@ -8,9 +8,23 @@ type TableProps<T> = {
   columns: Column<T>[];
   data: T[];
   counterInfo?: string;
+  variant?: "default" | "plain";
+  size?: "sm" | "md";
 };
 
-function Table<T>({ columns, data, counterInfo }: TableProps<T>) {
+function Table<T>({
+  columns,
+  data,
+  counterInfo,
+  variant = "default",
+  size = "sm",
+}: TableProps<T>) {
+  const rowClassName =
+    variant === "plain"
+      ? "border-t border-primary/10 bg-white"
+      : "border-t border-primary/20 bg-light hover:bg-gray-50 transition-colors";
+  const bodyTextClassName =
+    size === "md" ? "text-sm sm:text-base" : "text-xs sm:text-sm";
   return (
     <div className="w-full overflow-x-auto">
       {counterInfo && <p className="text-text/70 mb-2">{counterInfo}</p>}
@@ -43,13 +57,13 @@ function Table<T>({ columns, data, counterInfo }: TableProps<T>) {
           {data.map((row, rowIndex) => (
             <tr
               key={rowIndex}
-              className=" border-t border-primary/20 bg-light hover:bg-gray-50 transition-colors"
+              className={rowClassName}
             >
               {columns.map((col, colIndex) => {
                 const value = row[col.accessor];
 
                 return (
-                  <td key={colIndex} className={`p-3 text-xs sm:text-sm ${colIndex === columns.length - 1 ? "text-right" : ""}`}>
+                  <td key={colIndex} className={`p-3 ${bodyTextClassName} ${colIndex === columns.length - 1 ? "text-right" : ""}`}>
                     {col.render
                       ? col.render(value, row)
                       : String(value)}

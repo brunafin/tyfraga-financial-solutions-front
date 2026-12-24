@@ -14,7 +14,7 @@ const Section = ({ title, children, action, goBack, hideDivider = false }: Secti
   const showHeader = Boolean(title) || Boolean(goBack) || Boolean(action);
 
   return (
-    <section className="pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-4 p-4 md:ms-20 min-h-[calc(100dvh-10vh-5rem)] md:min-h-[calc(100dvh-10vh)]">
+    <section className="pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-4 p-4 md:ms-20 min-h-[calc(100dvh-3rem-5rem)] md:min-h-[calc(100dvh-4rem)]">
       {showHeader && (
         <div className={`flex items-center gap-2 ${hideDivider ? 'mb-0' : 'mb-4'}`}>
           {goBack && (

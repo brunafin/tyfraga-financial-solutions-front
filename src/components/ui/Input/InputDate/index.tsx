@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 
 type InputDateProps = {
-    label: string;
+    label?: string;
     name: string;
     register: any;
     errors?: any;
     watch?: any;
     disabled?: boolean;
     labelAction?: ReactNode;
+    "aria-label"?: string;
 };
 
 const InputDate = ({
@@ -18,6 +19,7 @@ const InputDate = ({
     watch,
     disabled,
     labelAction,
+    "aria-label": ariaLabel,
 }: InputDateProps) => {
     const value = watch?.(name);
     const inputId = `date-${name}`;
@@ -29,18 +31,25 @@ const InputDate = ({
 
     return (
         <div className={`flex w-full flex-col gap-2 ${disabled ? "opacity-50" : ""}`}>
-            <div className={`flex items-center justify-between gap-2 ${labelAction ? "min-h-10" : ""}`}>
-                <label htmlFor={inputId} className="input-label">
-                    {label}
-                </label>
-                {labelAction}
-            </div>
+            {(label || labelAction) && (
+                <div className={`flex items-center justify-between gap-2 ${labelAction ? "min-h-10" : ""}`}>
+                    {label ? (
+                        <label htmlFor={inputId} className="input-label">
+                            {label}
+                        </label>
+                    ) : (
+                        <span />
+                    )}
+                    {labelAction}
+                </div>
+            )}
 
             <input
                 id={inputId}
                 type="date"
                 data-form-field
                 disabled={disabled}
+                aria-label={ariaLabel ?? label}
                 {...register(name)}
                 className="input-field"
             />
