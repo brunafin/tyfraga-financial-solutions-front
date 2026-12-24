@@ -17,6 +17,17 @@ export const captureSimulationPrint = async (element: HTMLElement) => {
 };
 
 export const shareSimulationPrint = async (file: File, fallbackText: string) => {
+    const shareData = {
+        files: [file],
+        title: "Resultado da simulação",
+        text: fallbackText,
+    };
+
+    if (navigator.canShare?.(shareData)) {
+        await navigator.share(shareData);
+        return;
+    }
+
     if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({
             files: [file],

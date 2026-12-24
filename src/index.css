@@ -96,6 +96,23 @@
   .list-row-text {
     @apply text-sm text-text/80 sm:text-base;
   }
+
+  .simulator-action-label {
+    display: inline-block;
+    animation: simulator-action-label 180ms ease-out;
+  }
+}
+
+@keyframes simulator-action-label {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 body {

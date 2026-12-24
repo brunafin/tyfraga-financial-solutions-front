@@ -572,18 +572,7 @@ const Simulator = () => {
 
             printFileRef.current = file;
 
-            const fallbackText = [
-                "Resultado da simulação",
-                `Data do empréstimo: ${resultLoanDate}`,
-                `Valor do empréstimo: ${resultLoanAmount}`,
-                `Total a pagar: ${formatMoney(
-                    calculationResult.totalWithInterest
-                )}`,
-                `${resultInstallmentsLabel} ${
-                    resultInstallmentValue ?? "Variáveis"
-                }`,
-                `Juros: ${formatMoney(calculationResult.totalInterest)}`,
-            ].join("\n");
+            const fallbackText = "Resultado da simulação";
 
             await shareSimulationPrint(file, fallbackText);
         } catch (error) {
@@ -813,7 +802,7 @@ const Simulator = () => {
                                     icon={<X size={22} />}
                                     onClick={() => setIsResultFullscreen(false)}
                                 />
-                                <h2 className="text-base font-bold text-primary">
+                                <h2 className="text-lg font-bold text-primary">
                                     Resultado da simulação
                                 </h2>
                             </div>
@@ -825,8 +814,9 @@ const Simulator = () => {
                             />
                         </div>
 
-                        <div className="flex-1 overflow-y-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+                        <div className="flex-1 overflow-y-auto px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))]">
                             <SimulationResult
+                                comfortable
                                 showTitle={false}
                                 loanDate={resultLoanDate}
                                 loanAmount={resultLoanAmount}
@@ -844,10 +834,11 @@ const Simulator = () => {
 
                         <div
                             ref={fullscreenPrintRef}
-                            className="pointer-events-none fixed top-0 -left-[200vw] w-screen bg-white px-4 py-4"
+                            className="pointer-events-none fixed top-0 -left-[200vw] w-screen bg-white px-6 py-6"
                             aria-hidden="true"
                         >
                             <SimulationResult
+                                comfortable
                                 loanDate={resultLoanDate}
                                 loanAmount={resultLoanAmount}
                                 totalWithInterest={formatMoney(
@@ -875,28 +866,26 @@ const Simulator = () => {
                         />
                     )}
 
-                    {hasValidResult ? (
-                        <Button
-                            key="lend"
-                            size="full"
-                            type="button"
-                            disabled={!customerId}
-                            onClick={() => handleSubmit(onSubmit)()}
+                    <Button
+                        size="full"
+                        type="button"
+                        data-form-action={hasValidResult ? undefined : "primary"}
+                        disabled={
+                            hasValidResult ? !customerId : isSimulateDisabled
+                        }
+                        onClick={() =>
+                            hasValidResult
+                                ? handleSubmit(onSubmit)()
+                                : handleCalculationLoan()
+                        }
+                    >
+                        <span
+                            key={hasValidResult ? "emprestar" : "simular"}
+                            className="simulator-action-label"
                         >
-                            Emprestar
-                        </Button>
-                    ) : (
-                        <Button
-                            key="simulate"
-                            size="full"
-                            type="button"
-                            data-form-action="primary"
-                            disabled={isSimulateDisabled}
-                            onClick={() => handleCalculationLoan()}
-                        >
-                            Simular
-                        </Button>
-                    )}
+                            {hasValidResult ? "Emprestar" : "Simular"}
+                        </span>
+                    </Button>
                 </SimulatorActionBar>
             </form>
         </Section>

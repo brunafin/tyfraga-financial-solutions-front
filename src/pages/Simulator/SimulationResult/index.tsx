@@ -16,6 +16,7 @@ type SimulationResultProps = {
     rows: SimulationResultRow[];
     headerAction?: ReactNode;
     showTitle?: boolean;
+    comfortable?: boolean;
 };
 
 const SimulationResult = ({
@@ -28,12 +29,33 @@ const SimulationResult = ({
     rows,
     headerAction,
     showTitle = true,
+    comfortable = false,
 }: SimulationResultProps) => {
+    const rowGapClassName = comfortable ? "mt-3.5" : "mt-2";
+    const labelClassName = comfortable
+        ? "text-sm text-text/70"
+        : "text-sm text-text/70 sm:text-base";
+    const valueClassName = comfortable
+        ? "text-base font-bold text-primary text-numeric"
+        : "text-base text-primary text-numeric";
+    const tableHeadClassName = comfortable
+        ? "pb-3 text-sm font-medium text-text/70"
+        : "pb-2 text-sm font-medium text-text/70 sm:text-base";
+    const tableCellClassName = comfortable
+        ? "py-3 text-sm text-primary"
+        : "py-2 text-sm text-primary sm:text-base";
+
     return (
-        <div className="flex flex-col gap-4">
+        <div className={`flex flex-col ${comfortable ? "gap-7" : "gap-4"}`}>
             {showTitle && (
                 <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-bold text-primary sm:text-xl">
+                    <h2
+                        className={
+                            comfortable
+                                ? "text-lg font-bold text-primary"
+                                : "text-lg font-bold text-primary sm:text-xl"
+                        }
+                    >
                         Resultado da simulação
                     </h2>
                     {headerAction}
@@ -43,64 +65,56 @@ const SimulationResult = ({
             <div>
                 {loanDate && (
                     <div className="flex items-baseline justify-between gap-3">
-                        <p className="text-sm text-text/70 sm:text-base">
-                            Data do empréstimo
-                        </p>
-                        <strong className="text-base text-primary text-numeric">
-                            {loanDate}
-                        </strong>
+                        <p className={labelClassName}>Data do empréstimo</p>
+                        <strong className={valueClassName}>{loanDate}</strong>
                     </div>
                 )}
 
                 <div
                     className={`flex items-baseline justify-between gap-3 ${
-                        loanDate ? "mt-2" : ""
+                        loanDate ? rowGapClassName : ""
                     }`}
                 >
-                    <p className="text-sm text-text/70 sm:text-base">
-                        Valor do empréstimo
-                    </p>
-                    <strong className="text-base text-primary text-numeric">
-                        {loanAmount}
-                    </strong>
+                    <p className={labelClassName}>Total emprestado</p>
+                    <strong className={valueClassName}>{loanAmount}</strong>
                 </div>
 
-                <div className="mt-2 flex items-baseline justify-between gap-3">
-                    <p className="text-sm text-text/70 sm:text-base">
-                        Total a pagar
-                    </p>
-                    <strong className="text-base text-primary text-numeric">
+                <div
+                    className={`${rowGapClassName} flex items-baseline justify-between gap-3`}
+                >
+                    <p className={labelClassName}>Juros</p>
+                    <strong className={valueClassName}>{totalInterest}</strong>
+                </div>
+
+                <div
+                    className={`${rowGapClassName} flex items-baseline justify-between gap-3`}
+                >
+                    <p className={labelClassName}>Total a pagar</p>
+                    <strong className={valueClassName}>
                         {totalWithInterest}
                     </strong>
                 </div>
 
-                <div className="mt-2 flex items-baseline justify-between gap-3">
-                    <p className="text-sm text-text/70 sm:text-base">
-                        {installmentsLabel}
-                    </p>
-                    <strong className="text-base text-primary text-numeric">
+                <div
+                    className={`${rowGapClassName} flex items-baseline justify-between gap-3`}
+                >
+                    <p className={labelClassName}>{installmentsLabel}</p>
+                    <strong className={valueClassName}>
                         {installmentValue ?? "Variáveis"}
-                    </strong>
-                </div>
-
-                <div className="mt-2 flex items-baseline justify-between gap-3">
-                    <p className="text-sm text-text/70 sm:text-base">Juros</p>
-                    <strong className="text-base text-primary text-numeric">
-                        {totalInterest}
                     </strong>
                 </div>
             </div>
 
-            <table className="w-full">
+            <table className={`w-full ${comfortable ? "mt-5" : "mt-2"}`}>
                 <thead>
                     <tr>
-                        <th className="pb-2 text-left text-sm font-medium text-text/70 sm:text-base">
+                        <th className={`${tableHeadClassName} text-left`}>
                             Parcela
                         </th>
-                        <th className="pb-2 text-left text-sm font-medium text-text/70 sm:text-base">
+                        <th className={`${tableHeadClassName} text-left`}>
                             Vencimento
                         </th>
-                        <th className="pb-2 text-right text-sm font-medium text-text/70 sm:text-base">
+                        <th className={`${tableHeadClassName} text-right`}>
                             Valor
                         </th>
                     </tr>
@@ -111,13 +125,15 @@ const SimulationResult = ({
                             key={row.installment}
                             className="border-t border-primary/15"
                         >
-                            <td className="py-2 text-sm text-primary sm:text-base">
+                            <td className={tableCellClassName}>
                                 {row.installment}ª
                             </td>
-                            <td className="py-2 text-sm text-primary sm:text-base">
+                            <td className={tableCellClassName}>
                                 {row.due_date}
                             </td>
-                            <td className="py-2 text-right text-sm text-primary text-numeric sm:text-base">
+                            <td
+                                className={`${tableCellClassName} text-right text-numeric`}
+                            >
                                 {row.installmentValue}
                             </td>
                         </tr>
