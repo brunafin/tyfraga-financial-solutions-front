@@ -1,4 +1,4 @@
-import LogoFull from "../../assets/logo-full.svg"
+import LogoFull from "../../assets/logo-full.png"
 import { NavLink } from "react-router"
 
 const Header = () => {
@@ -7,8 +7,8 @@ const Header = () => {
             <NavLink to="/" className="flex items-center gap-2">
                 <img
                     src={LogoFull}
-                    title="Logo Turtcoin"
-                    alt="Logo Turtcoin"
+                    title="Logo Turcoin"
+                    alt="Logo Turcoin"
                     className="h-14 w-auto"
                 />
             </NavLink>

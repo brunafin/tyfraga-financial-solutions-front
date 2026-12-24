@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#3F1B4C" />
+    <meta name="theme-color" content="#232f5c" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon.png" />
-    <link rel="mask-icon" href="/pwa-512x512-maskable.png" color="#3F1B4C" />
+    <link rel="mask-icon" href="/pwa-512x512-maskable.png" color="#232f5c" />
     <style>
       #initial-loader {
         position: fixed;
@@ -27,7 +27,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: rgba(63, 27, 76, 0.8);
+        background-color: rgba(35, 47, 92, 0.8);
       }
 
       #initial-loader .initial-loader-logo {
@@ -39,7 +39,7 @@
         padding: 0.625rem;
       }
 
-      #initial-loader svg {
+      #initial-loader img {
         width: 3.5rem;
         height: 3.5rem;
         animation: initial-loader-spin 1s linear infinite;
@@ -56,18 +56,7 @@
     <div id="root"></div>
     <div id="initial-loader" aria-hidden="true">
       <div class="initial-loader-logo">
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="initialCoinGradient" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#3F1B4C" />
-              <stop offset="0.5" stop-color="#D72557" />
-              <stop offset="1" stop-color="#EA6E56" />
-            </linearGradient>
-          </defs>
-          <path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" stroke="url(#initialCoinGradient)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M32 16H20C18.9391 16 17.9217 16.4214 17.1716 17.1716C16.4214 17.9217 16 18.9391 16 20C16 21.0609 16.4214 22.0783 17.1716 22.8284C17.9217 23.5786 18.9391 24 20 24H28C29.0609 24 30.0783 24.4214 30.8284 25.1716C31.5786 25.9217 32 26.9391 32 28C32 29.0609 31.5786 30.0783 30.8284 30.8284C30.0783 31.5786 29.0609 32 28 32H16" stroke="#3F1B4C" stroke-width="3" stroke-linecap="square" stroke-linejoin="round" />
-          <path d="M24 36V12" stroke="#3F1B4C" stroke-width="3" stroke-linecap="square" stroke-linejoin="round" />
-        </svg>
+        <img src="/logo-coin.png" alt="" />
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

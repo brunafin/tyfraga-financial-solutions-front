@@ -1,13 +1,16 @@
+import { ArrowDown, ArrowUp } from "lucide-react";
 import formatCentsToRealBRL from "../../utils/formatCentsToRealBRL";
 import type { ITimelineItem } from "../../pages/Dashboard";
 
 const timelineMarkerClass = {
   payment: {
-    dot: "bg-green-500",
+    icon: ArrowDown,
+    color: "text-tertiary",
     text: "Entrada",
   },
   loan: {
-    dot: "bg-primary",
+    icon: ArrowUp,
+    color: "text-primary",
     text: "Saída",
   },
 } as const;
@@ -21,17 +24,22 @@ const TimelineList = ({ items }: TimelineListProps) => {
     <ol>
       {items.map((item, index) => {
         const marker = timelineMarkerClass[item.type];
+        const MarkerIcon = marker.icon;
         const isLast = index === items.length - 1;
 
         return (
           <li key={item.id} className="relative flex gap-4 pb-6 last:pb-0">
-            <div className="relative flex w-4 shrink-0 flex-col items-center">
-              <div
-                className={`z-10 h-3 w-3 shrink-0 rounded-full ring-4 ring-light ${marker.dot}`}
-                aria-hidden
-              />
+            <div className="relative flex w-5 shrink-0 flex-col items-center">
+              <span className="z-10 flex h-5 w-5 items-center justify-center bg-light">
+                <MarkerIcon
+                  size={16}
+                  strokeWidth={2.5}
+                  className={`shrink-0 ${marker.color}`}
+                  aria-hidden
+                />
+              </span>
               {!isLast && (
-                <div className="absolute top-3 bottom-0 w-px bg-primary/15" aria-hidden />
+                <div className="absolute top-5 bottom-0 w-px bg-primary/15" aria-hidden />
               )}
             </div>
 

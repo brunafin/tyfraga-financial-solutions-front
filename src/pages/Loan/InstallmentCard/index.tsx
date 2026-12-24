@@ -32,7 +32,7 @@ const InstallmentCard = ({
     })();
 
   return (
-    <li className="rounded-xl bg-white p-4 shadow-sm">
+    <li className="rounded-md bg-white p-4 shadow-sm">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <p className="text-base font-bold text-primary sm:text-lg">

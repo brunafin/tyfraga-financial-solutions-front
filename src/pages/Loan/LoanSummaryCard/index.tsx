@@ -19,7 +19,7 @@ const LoanSummaryCard = ({
   loanValue,
 }: LoanSummaryCardProps) => {
   return (
-    <div className="rounded-xl bg-white p-5 shadow-sm">
+    <div className="rounded-md bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="metric-label">Data do empréstimo</p>
@@ -41,7 +41,7 @@ const LoanSummaryCard = ({
         </div>
         <div>
           <p className="metric-label">Total com juros</p>
-          <p className="metric-value mt-1 text-tertiary">
+          <p className="metric-value mt-1">
             {formatValue(loanValue)}
           </p>
         </div>

@@ -13,7 +13,7 @@ const Modal = ({ message, onClose }: ModalProps) => {
       aria-modal="true"
       aria-labelledby="modal-message"
     >
-      <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-sm">
+      <div className="w-full max-w-sm rounded-md bg-white p-6 shadow-sm">
         <p id="modal-message" className="text-base text-text">
           {message}
         </p>

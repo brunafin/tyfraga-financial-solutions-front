@@ -1,7 +1,9 @@
+import OverdueAlertIcon from "../../components/OverdueAlertIcon";
 import Section from "../../components/ui/Section";
-import DashboardItem from "./DashboardItem";
-import LoanPortfolioCard from "./LoanPortfolioCard";
-import SummaryMetricCard from "./SummaryMetricCard";
+import AccumulatedTotalsCard from "./AccumulatedTotalsCard";
+import OpenPortfolioCard from "./OpenPortfolioCard";
+import OperationStrip from "./OperationStrip";
+import SummaryCarousel from "./SummaryCarousel";
 import NextPaymentsList from "../../components/NextPaymentsList";
 import TimelineList from "../../components/TimelineList";
 import QueryError from "../../components/QueryError";
@@ -21,10 +23,10 @@ export interface ITimelineItem {
   customerName: string;
 }
 
-const formatValue = (value: number) =>
-  formatCentsToRealBRL(value) ?? "R$ 0,00";
-
 const sectionTitleClass = "section-title";
+const sectionClass = "border-t border-primary/10 py-5";
+const linkClass =
+  "mt-4 flex justify-center text-sm text-text underline sm:text-base";
 
 const Dashboard = () => {
   const dashboardQuery = useDashboard();
@@ -39,10 +41,15 @@ const Dashboard = () => {
   const info = dashboardQuery.data;
   const timeline = timelineQuery.data ?? [];
   const nextPayments = nextPaymentsQuery.data ?? [];
+  const overdueItems = info?.customersOverdue ?? [];
+  const overdueTotal = overdueItems.reduce((total, item) => total + item.amount, 0);
+  const totalPending = info?.totalPending || 0;
+  const interestPending = info?.interestPending || 0;
+  const principalOpen = Math.max(totalPending - interestPending, 0);
 
   if (isError) {
     return (
-      <Section title="Bem vindo, Turco" hideDivider>
+      <Section>
         <QueryError message="Não foi possível carregar o dashboard." />
       </Section>
     );
@@ -50,84 +57,71 @@ const Dashboard = () => {
 
   return (
     <>
-      <Section title="Bem vindo, Turco" hideDivider>
-        <p className="mb-4 text-sm text-text/70 sm:text-base">
-          Aqui está um resumo das operações.
-        </p>
-        <div className="flex flex-col gap-3">
-          <div className="flex gap-3">
-            <DashboardItem
-              title={`${info?.totalCustomers || 0}`}
-              value="Clientes"
-              alignCenter
-            />
-            <DashboardItem
-              title={`${info?.totalLoans || 0}`}
-              value="Empréstimos"
-              alignCenter
+      <Section>
+        <div className="flex flex-col">
+          <div className="pb-5">
+            <SummaryCarousel
+              slides={[
+                {
+                  title: "Carteira em aberto",
+                  hideTitle: true,
+                  content: (
+                    <OpenPortfolioCard
+                      totalPending={totalPending}
+                      principalOpen={principalOpen}
+                      interestPending={interestPending}
+                      overdueTotal={overdueTotal}
+                    />
+                  ),
+                },
+                {
+                  title: "Total acumulado",
+                  hideTitle: true,
+                  content: (
+                    <AccumulatedTotalsCard
+                      principal={info?.totalAmountLoaned || 0}
+                      totalWithInterest={info?.totalAmountLoanedWithInterest || 0}
+                      interestReceived={info?.interestReceived || 0}
+                    />
+                  ),
+                },
+                {
+                  title: "Operação",
+                  hideTitle: true,
+                  content: (
+                    <OperationStrip
+                      customers={info?.totalCustomers || 0}
+                      loans={info?.totalLoans || 0}
+                      averageTax={info?.averageTax ?? 0}
+                    />
+                  ),
+                },
+              ]}
             />
           </div>
-          <DashboardItem
-            title={`${(info?.averageTax ?? 0).toFixed(2)}%`}
-            value="Taxa média"
-            alignCenter
-            variant="gradient"
-          />
-          <div className="mt-4">
-            <h3 className={`${sectionTitleClass} mb-3`}>Carteira de Empréstimos</h3>
-            <LoanPortfolioCard
-              principal={info?.totalAmountLoaned || 0}
-              totalWithInterest={info?.totalAmountLoanedWithInterest || 0}
-            />
-          </div>
-          <div className="mb-6">
-            <h3 className={`${sectionTitleClass} mb-3`}>Recebido</h3>
-            <div className="mb-4 flex gap-3">
-              <SummaryMetricCard
-                value={formatValue(info?.totalReceived || 0)}
-                label="Total"
-                accent="green"
-              />
-              <SummaryMetricCard
-                value={formatValue(info?.interestReceived || 0)}
-                label="Lucro"
-              />
-            </div>
+          <div className="pb-5">
             {nextPayments.length > 0 ? (
-              <div>
+              <div className="mb-6">
                 <h4 className={`${sectionTitleClass} mb-2`}>Próximos pagamentos</h4>
                 <NextPaymentsList items={nextPayments} />
-                <NavLink to="/next-payments" className="mt-4 flex justify-center rounded bg-primary/10 p-2 text-sm text-text underline sm:text-base">
+                <NavLink to="/next-payments" className={linkClass}>
                   Ver todos
                 </NavLink>
               </div>
             ) : (
-              <div className="mx-auto">
+              <div className="mb-6">
                 <p className="text-text/70 text-center">Nenhum pagamento previsto.</p>
               </div>
             )}
-          </div>
-          <div className="mb-6">
-            <h3 className={`${sectionTitleClass} mb-3`}>Pendente/Atrasado</h3>
-            <div className="mb-4 flex gap-3">
-              <SummaryMetricCard
-                value={formatValue(info?.totalPending || 0)}
-                label="Total"
-                accent="red"
-              />
-              <SummaryMetricCard
-                value={formatValue(info?.interestPending || 0)}
-                label="Lucro"
-              />
-            </div>
-            {info?.customersOverdue && info.customersOverdue.length > 0 ? (
+            {overdueItems.length > 0 ? (
               <div>
-                <h4 className={`${sectionTitleClass} mb-2`}>Pagamentos atrasados</h4>
+                <h4 className={`${sectionTitleClass} mb-2`}>Atrasados</h4>
                 <ol>
-                  {info.customersOverdue.map((item, index) => (
+                  {overdueItems.map((item, index) => (
                     <li key={`${item.date}-${item.customerName}-${index}`} className="border-b border-primary/10 py-2 list-row-text">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex min-w-0 flex-1 items-center gap-2">
+                          <OverdueAlertIcon aria-label="Atrasado" />
                           <span className="shrink-0 whitespace-nowrap">{new Date(item.date).toLocaleDateString()}</span>
                           <span className="min-w-0 truncate">{item.customerName}</span>
                         </div>
@@ -135,27 +129,24 @@ const Dashboard = () => {
                       </div>
                     </li>
                   ))}
-                  <li className="mt-2 flex justify-between text-sm font-bold text-tertiary sm:text-base">
+                  <li className="mt-2 flex justify-between text-sm font-bold text-primary sm:text-base">
                     <span>Total em atraso</span>
                     <span>
-                      {formatCentsToRealBRL(
-                        info.customersOverdue.reduce((total, customer) => total + customer.amount, 0),
-                        false,
-                      )}
+                      {formatCentsToRealBRL(overdueTotal, false)}
                     </span>
                   </li>
                 </ol>
               </div>
             ) : (
               <div className="mx-auto">
-                <p className="text-text/70 text-center">Nenhum pagamento previsto.</p>
+                <p className="text-text/70 text-center">Nenhum pagamento atrasado.</p>
               </div>
             )}
           </div>
-          <div>
+          <div className={sectionClass}>
             <h3 className={`${sectionTitleClass} mb-3`}>Histórico de operações</h3>
             <TimelineList items={timeline} />
-            <NavLink to="/timeline" className="mt-4 flex justify-center rounded bg-primary/10 p-2 text-sm text-text underline sm:text-base">
+            <NavLink to="/timeline" className={linkClass}>
               Ver todas
             </NavLink>
           </div>

@@ -1,21 +1,13 @@
 interface DetailMetricCardProps {
   label: string;
   value: string;
-  accent?: "primary" | "tertiary";
 }
 
-const DetailMetricCard = ({
-  label,
-  value,
-  accent = "primary",
-}: DetailMetricCardProps) => {
-  const valueClass =
-    accent === "tertiary" ? "text-tertiary" : "text-primary";
-
+const DetailMetricCard = ({ label, value }: DetailMetricCardProps) => {
   return (
-    <div className="rounded-xl bg-white p-4 shadow-sm">
+    <div className="rounded-md bg-white p-4 shadow-sm">
       <p className="metric-label">{label}</p>
-      <p className={`metric-value mt-1 ${valueClass}`}>{value}</p>
+      <p className="metric-value mt-1">{value}</p>
     </div>
   );
 };

@@ -36,7 +36,7 @@ const InputRadio = ({
                         {options.map((option) => (
                             <label
                                 key={option.value}
-                                className="flex min-h-12 items-center gap-3 rounded-xl border border-primary/15 bg-white px-4 py-3 shadow-sm has-[:checked]:border-primary has-[:checked]:ring-2 has-[:checked]:ring-primary/15"
+                                className="flex min-h-12 items-center gap-3 rounded-md border border-primary/15 bg-white px-4 py-3 shadow-sm has-[:checked]:border-primary has-[:checked]:ring-2 has-[:checked]:ring-primary/15"
                             >
                                 <input
                                     type="radio"

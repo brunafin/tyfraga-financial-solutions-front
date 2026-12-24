@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Controller } from "react-hook-form";
 import { useEffect, useState } from "react";
 
@@ -54,7 +55,7 @@ const PercentageField = ({
 };
 
 type InputPercentageProps = {
-  label: string;
+  label: ReactNode;
   name: string;
   control: any;
   errors?: any;
@@ -72,7 +73,7 @@ const InputPercentage = ({
 
   return (
     <label className={`flex w-full flex-col gap-2 ${disabled ? "opacity-50" : ""}`}>
-      <span className="input-label">{label}</span>
+      <span className="input-label w-full">{label}</span>
 
       <Controller
         name={name}

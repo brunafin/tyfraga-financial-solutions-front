@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type InputDateProps = {
     label: string;
     name: string;
@@ -5,10 +7,20 @@ type InputDateProps = {
     errors?: any;
     watch?: any;
     disabled?: boolean;
+    labelAction?: ReactNode;
 };
 
-const InputDate = ({ label, name, register, errors, watch, disabled }: InputDateProps) => {
+const InputDate = ({
+    label,
+    name,
+    register,
+    errors,
+    watch,
+    disabled,
+    labelAction,
+}: InputDateProps) => {
     const value = watch?.(name);
+    const inputId = `date-${name}`;
 
     const formatToBR = (date?: string) => {
         if (!date) return "";
@@ -16,10 +28,16 @@ const InputDate = ({ label, name, register, errors, watch, disabled }: InputDate
     };
 
     return (
-        <label className={`flex w-full flex-col gap-2 ${disabled ? "opacity-50" : ""}`}>
-            <span className="input-label">{label}</span>
+        <div className={`flex w-full flex-col gap-2 ${disabled ? "opacity-50" : ""}`}>
+            <div className={`flex items-center justify-between gap-2 ${labelAction ? "min-h-10" : ""}`}>
+                <label htmlFor={inputId} className="input-label">
+                    {label}
+                </label>
+                {labelAction}
+            </div>
 
             <input
+                id={inputId}
                 type="date"
                 data-form-field
                 disabled={disabled}
@@ -39,7 +57,7 @@ const InputDate = ({ label, name, register, errors, watch, disabled }: InputDate
                     {errors[name].message}
                 </span>
             )}
-        </label>
+        </div>
     );
 };
 

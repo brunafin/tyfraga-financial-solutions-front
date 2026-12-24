@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
 import Button from "../../components/ui/Button";
-import TaxBadge from "../../components/ui/TaxBadge";
 import InputSelect from "../../components/ui/Input/InputSelect";
 import InputDate from "../../components/ui/Input/InputDate";
 import InputCurrency from "../../components/ui/Input/InputCurrency";
@@ -93,6 +92,7 @@ const Simulator = () => {
     const formType = watch("type");
     const paymentDates = watch("payment_dates");
     const paymentValues = watch("payment_values");
+    const loanAmount = watch("value");
 
     const onSubmit = async (data: FormData) => {
         if (!data.value) {
@@ -331,6 +331,12 @@ const Simulator = () => {
     }
 
     const selectedCustomer = customers.find((item) => item.uuid === customerId);
+    const hasCustomerAverageTax =
+        !!customerId && !!selectedCustomer?.averageTax;
+    const referenceTax = selectedCustomer?.averageTax || 20;
+    const taxHint = hasCustomerAverageTax
+        ? `taxa média ${referenceTax}%`
+        : `taxa padrão ${referenceTax}%`;
 
     return (
         <Section title="Simulador">
@@ -358,50 +364,43 @@ const Simulator = () => {
                     errors={errors}
                 />
 
-                <div className="grid grid-cols-2 gap-3">
-                    <InputCurrency
-                        control={control}
-                        label="Valor"
-                        name="value"
-                        errors={errors}
-                    />
+                <InputCurrency
+                    control={control}
+                    label="Valor"
+                    name="value"
+                    errors={errors}
+                />
 
-                    <InputSelect
-                        control={control}
-                        label="Tipo"
-                        name="type"
-                        options={[
-                            { label: "Taxa", value: "tax" },
-                            {
-                                label: "Parcela definida",
-                                value: "installment",
-                            },
-                            {
-                                label: "Parcelas personalizadas",
-                                value: "custom",
-                            },
-                        ]}
-                        errors={errors}
-                    />
-                </div>
+                <InputSelect
+                    control={control}
+                    label="Tipo"
+                    name="type"
+                    options={[
+                        { label: "Taxa", value: "tax" },
+                        {
+                            label: "Parcela definida",
+                            value: "installment",
+                        },
+                        {
+                            label: "Parcelas personalizadas",
+                            value: "custom",
+                        },
+                    ]}
+                    errors={errors}
+                />
 
                 {formType === "tax" && (
-                    <div className="flex flex-col gap-4">
-                        <TaxBadge
-                            fullWidth
-                            tax={selectedCustomer?.averageTax || 20}
-                            taxByCustomer={
-                                !!customerId && !!selectedCustomer?.averageTax
-                            }
-                        />
-
-                        <InputPercentage
-                            control={control}
-                            label="Taxa de juros (%)"
-                            name="tax"
-                            errors={errors}
-                        />
-                    </div>
+                    <InputPercentage
+                        control={control}
+                        label={
+                            <span className="flex w-full items-center justify-between gap-2">
+                                <span>Taxa de juros (%)</span>
+                                <span className="text-primary">({taxHint})</span>
+                            </span>
+                        }
+                        name="tax"
+                        errors={errors}
+                    />
                 )}
 
                 {formType === "installment" && (
@@ -426,44 +425,35 @@ const Simulator = () => {
                         }).map((_, index) => (
                             <div
                                 key={index}
-                                className="flex items-end justify-between gap-3 py-4 first:pt-0 last:pb-0"
+                                className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0"
                             >
-                                <div
-                                    className={`grid min-w-0 flex-1 gap-3 ${
-                                        formType === "custom"
-                                            ? "grid-cols-1 sm:grid-cols-2"
-                                            : "grid-cols-1"
-                                    }`}
-                                >
-                                    <InputDate
-                                        label={`Data da parcela ${index + 1}`}
-                                        name={`payment_dates.${index}`}
-                                        register={register}
+                                <InputDate
+                                    label={`Data da parcela ${index + 1}`}
+                                    name={`payment_dates.${index}`}
+                                    register={register}
+                                    errors={errors}
+                                    labelAction={
+                                        index > 0 ? (
+                                            <IconButton
+                                                variant="destructive"
+                                                label="Remover parcela"
+                                                icon={<TrashIcon />}
+                                                onClick={() =>
+                                                    handleRemoveInstallment(index)
+                                                }
+                                            />
+                                        ) : undefined
+                                    }
+                                />
+
+                                {formType === "custom" && (
+                                    <InputCurrency
+                                        control={control}
+                                        label={`Valor parcela ${index + 1}`}
+                                        name={`payment_values.${index}`}
                                         errors={errors}
                                     />
-
-                                    {formType === "custom" && (
-                                        <InputCurrency
-                                            control={control}
-                                            label={`Valor parcela ${index + 1}`}
-                                            name={`payment_values.${index}`}
-                                            errors={errors}
-                                        />
-                                    )}
-                                </div>
-
-                                <div className="mb-1 flex min-h-12 w-10 shrink-0 items-center justify-end">
-                                    {index > 0 && (
-                                        <IconButton
-                                            variant="destructive"
-                                            label="Remover parcela"
-                                            icon={<TrashIcon />}
-                                            onClick={() =>
-                                                handleRemoveInstallment(index)
-                                            }
-                                        />
-                                    )}
-                                </div>
+                                )}
                             </div>
                         ))}
                         </div>
@@ -502,8 +492,26 @@ const Simulator = () => {
                             Resultado da simulação
                         </h2>
 
-                        <div className="rounded-xl border border-primary/10 bg-white p-4 shadow-sm">
+                        <div className="rounded-md border border-primary/10 bg-white p-4 shadow-sm">
                             <p className="text-sm text-text/70 sm:text-base">
+                                Valor do empréstimo:{" "}
+                                <strong className="text-base text-primary">
+                                    {formatToCurrencyBRL((loanAmount || 0) / 100)}
+                                </strong>
+                            </p>
+
+                            {calculationResult.installmentValue != null && (
+                                <p className="mt-2 text-sm text-text/70 sm:text-base">
+                                    Valor da parcela:{" "}
+                                    <strong className="text-base text-primary">
+                                        {formatToCurrencyBRL(
+                                            calculationResult.installmentValue
+                                        )}
+                                    </strong>
+                                </p>
+                            )}
+
+                            <p className="mt-2 text-sm text-text/70 sm:text-base">
                                 Valor total a pagar:{" "}
                                 <strong className="text-base text-primary">
                                     {formatToCurrencyBRL(
@@ -518,13 +526,6 @@ const Simulator = () => {
                                     {formatToCurrencyBRL(
                                         calculationResult.totalInterest
                                     )}
-                                </strong>
-                            </p>
-
-                            <p className="mt-2 text-sm text-text/70 sm:text-base">
-                                Taxa mensal:{" "}
-                                <strong className="text-base text-primary">
-                                    {calculationResult.monthlyRate}%
                                 </strong>
                             </p>
                         </div>

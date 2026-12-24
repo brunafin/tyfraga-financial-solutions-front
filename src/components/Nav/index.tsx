@@ -2,6 +2,12 @@ import { Calculator, ChartLine, LogOut, User } from "lucide-react"
 import { NavLink, useLocation, useNavigate } from "react-router"
 import { useAuth } from "../../contexts/Auth/useAuth"
 
+const navItemClass = (active: boolean) =>
+    `group hover:bg-secondary hover:rounded-md p-3 flex justify-center ${active ? "bg-secondary rounded-md" : ""}`;
+
+const navIconClass = (active: boolean) =>
+    `w-6 ${active ? "text-primary" : "text-white group-hover:text-primary"}`;
+
 const Nav = () => {
     const routeLocation = useLocation().pathname;
     const navigate = useNavigate();
@@ -16,13 +22,13 @@ const Nav = () => {
         <nav className="fixed bottom-0 left-0 z-40 h-20 w-full bg-primary p-3 md:h-full md:w-20">
             <ul className="flex md:flex-col gap-6 justify-around md:justify-start md:h-full">
                 <li>
-                    <NavLink to="/" className={`hover:bg-secondary hover:rounded-md p-3 flex justify-center ${routeLocation === '/' ? 'bg-secondary rounded-md' : ''}`}>
-                        <ChartLine className="text-white w-6" />
+                    <NavLink to="/" className={navItemClass(routeLocation === "/")}>
+                        <ChartLine className={navIconClass(routeLocation === "/")} />
                     </NavLink>
                 </li>
                 <li>
-                    <NavLink to="/simulator" className={`hover:bg-secondary hover:rounded-md p-3 flex justify-center ${routeLocation === '/simulator' ? 'bg-secondary rounded-md' : ''}`}>
-                        <Calculator className="text-white w-6" />
+                    <NavLink to="/simulator" className={navItemClass(routeLocation === "/simulator")}>
+                        <Calculator className={navIconClass(routeLocation === "/simulator")} />
                     </NavLink>
                 </li>
                 {/* <li>
@@ -31,8 +37,8 @@ const Nav = () => {
                     </NavLink>
                     </li> */}
                 <li>
-                    <NavLink to="/customers" className={`hover:bg-secondary hover:rounded-md p-3 flex justify-center ${routeLocation === '/customers' ? 'bg-secondary rounded-md' : ''}`}>
-                        <User className="text-white w-6" />
+                    <NavLink to="/customers" className={navItemClass(routeLocation === "/customers")}>
+                        <User className={navIconClass(routeLocation === "/customers")} />
                     </NavLink>
                 </li>
                 {/* <li>
@@ -50,9 +56,9 @@ const Nav = () => {
                         type="button"
                         onClick={handleLogout}
                         title="Sair"
-                        className="hover:bg-secondary hover:rounded-md p-3 flex justify-center w-full"
+                        className={`${navItemClass(false)} w-full`}
                     >
-                        <LogOut className="text-white w-6" />
+                        <LogOut className={navIconClass(false)} />
                     </button>
                 </li>
             </ul>

@@ -19,7 +19,7 @@ const Accordion = ({ header, children, defaultOpen = false }: AccordionProps) =>
   }, [open]);
 
   return (
-    <div className="shadow rounded-lg overflow-hidden bg-white">
+    <div className="shadow rounded-md overflow-hidden bg-white">
       {/* HEADER */}
       <button
         type="button"

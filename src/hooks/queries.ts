@@ -13,6 +13,7 @@ import { LoanService } from '../services/loan';
 import { queryKeys } from '../lib/queryClient';
 import type { ICustomerListItem } from '../pages/Customers/types';
 import type { ITimelineItem } from '../pages/Dashboard';
+import { sortByNameIgnoringAccents } from '../utils/sortByNameIgnoringAccents';
 
 export interface ICustomerDetail {
   uuid: string;
@@ -32,6 +33,7 @@ export interface ICustomerDetail {
     loan_value: number;
     loan_date: string;
     status: 'paid' | 'pending' | 'overdue';
+    open_installments: number;
   }[];
 }
 
@@ -88,7 +90,7 @@ export function useCustomers() {
     queryKey: queryKeys.customers,
     queryFn: async ({ signal }) => {
       const data = await CustomerService.getCustomers(signal);
-      return data.customers as ICustomerListItem[];
+      return sortByNameIgnoringAccents(data.customers as ICustomerListItem[]);
     },
   });
 }

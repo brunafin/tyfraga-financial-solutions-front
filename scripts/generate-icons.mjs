@@ -16,23 +16,15 @@ async function writePng(buffer, outputPath) {
   console.log(`  ✓ ${outputPath.replace(root + "/", "")}`);
 }
 
-async function renderSvg(svgPath, width, height, options = {}) {
-  const density = options.density ?? 300;
-  const background = options.background ?? WHITE_BG;
-
-  return sharp(readFileSync(svgPath), { density })
-    .flatten({ background })
-    .resize(width, height, {
-      fit: "contain",
-      background,
-    })
-    .png({ compressionLevel: 9, adaptiveFiltering: true })
-    .toBuffer();
-}
-
-async function generateLoaderCoinIcon(logoSvgPath, size) {
+async function generateLoaderCoinIcon(logoPngPath, size) {
   const coinSize = Math.round(size * LOADER_COIN_RATIO);
-  const coin = await renderSvg(logoSvgPath, coinSize, coinSize);
+  const coin = await sharp(readFileSync(logoPngPath))
+    .resize(coinSize, coinSize, {
+      fit: "contain",
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .png()
+    .toBuffer();
 
   return sharp({
     create: {
@@ -47,9 +39,9 @@ async function generateLoaderCoinIcon(logoSvgPath, size) {
     .toBuffer();
 }
 
-async function generateMaskableIcon(logoSvgPath, size) {
+async function generateMaskableIcon(logoPngPath, size) {
   const safeZone = Math.round(size * 0.72);
-  const icon = await generateLoaderCoinIcon(logoSvgPath, safeZone);
+  const icon = await generateLoaderCoinIcon(logoPngPath, safeZone);
 
   return sharp({
     create: {
@@ -64,37 +56,36 @@ async function generateMaskableIcon(logoSvgPath, size) {
     .toBuffer();
 }
 
-async function generateFaviconSvg(logoSvgPath, outputPath) {
-  const svg = readFileSync(logoSvgPath, "utf8");
-  const withBackground = svg.replace(
-    /<svg([^>]*)>/,
-    '<svg$1><rect width="48" height="48" fill="#ffffff"/>',
-  );
-  writeFileSync(outputPath, withBackground);
+async function generateFaviconSvg(faviconPngPath, outputPath) {
+  const png = readFileSync(faviconPngPath);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><image href="data:image/png;base64,${png.toString("base64")}" width="48" height="48"/></svg>\n`;
+  writeFileSync(outputPath, svg);
   console.log(`  ✓ ${outputPath.replace(root + "/", "")}`);
 }
 
 async function main() {
-  const logoSvg = join(root, "src/assets/logo.svg");
-  const logoFullSvg = join(root, "src/assets/logo-full.svg");
+  const logoPng = join(root, "src/assets/logo.png");
+  const logoFullPng = join(root, "src/assets/logo-full.png");
+  const faviconPng = join(root, "public/favicon.png");
 
-  console.log("Gerando ícones (LogoCoin + fundo branco do loader)...\n");
+  console.log("Gerando ícones a partir do logo novo...\n");
 
-  generateFaviconSvg(logoSvg, join(root, "public/favicon.svg"));
+  await writePng(readFileSync(logoPng), faviconPng);
+  await writePng(readFileSync(logoPng), join(root, "public/logo-coin.png"));
+  generateFaviconSvg(faviconPng, join(root, "public/favicon.svg"));
 
   const outputs = [
-    [await generateLoaderCoinIcon(logoSvg, 48), join(root, "public/favicon.png")],
-    [await generateLoaderCoinIcon(logoSvg, 96), join(root, "src/assets/logo.png")],
-    [await generateLoaderCoinIcon(logoSvg, 180), join(root, "public/apple-touch-icon.png")],
-    [await generateLoaderCoinIcon(logoSvg, 192), join(root, "public/pwa-192x192.png")],
-    [await generateLoaderCoinIcon(logoSvg, 512), join(root, "public/pwa-512x512.png")],
-    [await generateMaskableIcon(logoSvg, 512), join(root, "public/pwa-512x512-maskable.png")],
-    [await renderSvg(logoFullSvg, 552, 186, { density: 300 }), join(root, "src/assets/logo-full.png")],
+    [await generateLoaderCoinIcon(logoPng, 180), join(root, "public/apple-touch-icon.png")],
+    [await generateLoaderCoinIcon(logoPng, 192), join(root, "public/pwa-192x192.png")],
+    [await generateLoaderCoinIcon(logoPng, 512), join(root, "public/pwa-512x512.png")],
+    [await generateMaskableIcon(logoPng, 512), join(root, "public/pwa-512x512-maskable.png")],
   ];
 
   for (const [buffer, path] of outputs) {
     await writePng(buffer, path);
   }
+
+  await writePng(readFileSync(logoFullPng), join(root, "src/assets/logo-full.png"));
 
   console.log("\nConcluído.");
 }

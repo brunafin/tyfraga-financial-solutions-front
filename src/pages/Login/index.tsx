@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff } from "lucide-react";
 import { z } from "zod";
-import LogoFull from "../../assets/logo-full.svg";
+import LogoFull from "../../assets/logo-full.png";
 import Button from "../../components/ui/Button";
 import { useAuth } from "../../contexts/Auth/useAuth";
 
@@ -47,12 +47,12 @@ const Login = () => {
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-light px-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-sm">
+      <div className="w-full max-w-sm rounded-md bg-white p-8 shadow-sm">
         <div className="mb-8 flex justify-center">
           <img
             src={LogoFull}
-            title="Logo Turtcoin"
-            alt="Logo Turtcoin"
+            title="Logo Turcoin"
+            alt="Logo Turcoin"
             className="h-16 w-auto"
           />
         </div>

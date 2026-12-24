@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import Section from "../../components/ui/Section";
 import ButtonLink from "../../components/ui/ButtonNavLink";
 import CustomerListItem from "./CustomerListItem";
@@ -8,22 +9,24 @@ const Customers = () => {
   const { data: list = [], isError } = useCustomers();
 
   return (
-    <Section title="Clientes">
-      <div className="flex justify-end mb-4">
-        <ButtonLink to="/customers/create">Novo cliente</ButtonLink>
-      </div>
-
+    <Section
+      title="Clientes"
+      action={
+        <ButtonLink to="/customers/create">
+          <Plus size={18} />
+          Novo cliente
+        </ButtonLink>
+      }
+    >
       {isError ? (
         <QueryError message="Não foi possível carregar os clientes." />
       ) : list.length > 0 ? (
         <ul className="flex flex-col gap-3">
-          {list.map((customer, index) => (
+          {list.map((customer) => (
             <CustomerListItem
               key={customer.uuid}
               uuid={customer.uuid}
               name={customer.name}
-              loansCount={customer.loansCount}
-              index={index}
             />
           ))}
         </ul>

@@ -3,35 +3,41 @@ import IconButton from "../ButtonIcon";
 import Title from "../Title";
 
 type SectionProps = {
-  title: string;
+  title?: React.ReactNode;
   children: React.ReactNode;
   action?: React.ReactNode;
   goBack?: boolean;
   hideDivider?: boolean;
 };
 
-const Section = ({ title, children, goBack, hideDivider = false }: SectionProps) => {
+const Section = ({ title, children, action, goBack, hideDivider = false }: SectionProps) => {
+  const showHeader = Boolean(title) || Boolean(goBack) || Boolean(action);
+
   return (
     <section className="pb-24 md:pb-4 p-4 md:ms-20 min-h-[calc(100dvh-10vh-5rem)] md:min-h-[calc(100dvh-10vh)]">
-      <div className={`flex ${goBack ? 'items-center justify-start' : 'items-baseline justify-between'} ${hideDivider ? 'mb-0' : 'mb-4'}`}>
-        {goBack && (
-          <div className="flex items-center">
-            <IconButton
-              className="p-1"
-              label="Voltar"
-              icon={<ChevronLeft size={20} />}
-              onClick={() => window.history.back()}
-            />
-          </div>
-        )}
-        <Title className="page-title">{title}</Title>
+      {showHeader && (
+        <div className={`flex items-center gap-2 ${hideDivider ? 'mb-0' : 'mb-4'}`}>
+          {goBack && (
+            <div className="flex items-center">
+              <IconButton
+                className="p-1"
+                label="Voltar"
+                icon={<ChevronLeft size={20} />}
+                onClick={() => window.history.back()}
+              />
+            </div>
+          )}
+          {title && (
+            typeof title === "string" ? (
+              <Title className="page-title min-w-0 truncate">{title}</Title>
+            ) : (
+              <div className="min-w-0">{title}</div>
+            )
+          )}
 
-        {/* {action && (
-          <>
-            {action}
-          </>
-        )} */}
-      </div>
+          {action && <div className="ml-auto shrink-0">{action}</div>}
+        </div>
+      )}
       <div>
         {children}
       </div>

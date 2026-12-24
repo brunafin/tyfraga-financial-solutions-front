@@ -1,12 +1,11 @@
 import { NavLink } from "react-router";
-import { ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import formatCentsToRealBRL from "../../../../utils/formatCentsToRealBRL";
 import { formatDateTimeBR } from "../../../../utils/formatDateTimetoBr";
 
 const STATUS_BAR_CLASS = {
-  paid: "bg-green-500",
   pending: "bg-primary",
-  overdue: "bg-tertiary",
+  overdue: "bg-red-500",
 } as const;
 
 interface LoanListItemProps {
@@ -14,6 +13,7 @@ interface LoanListItemProps {
   loanDate: string;
   loanValue: number;
   status: "paid" | "pending" | "overdue";
+  openInstallments: number;
 }
 
 const LoanListItem = ({
@@ -21,21 +21,40 @@ const LoanListItem = ({
   loanDate,
   loanValue,
   status,
+  openInstallments,
 }: LoanListItemProps) => {
+  const isPaid = status === "paid";
+  const openInstallmentsLabel =
+    openInstallments === 1
+      ? "falta 1 parcela"
+      : `faltam ${openInstallments} parcelas`;
+
   return (
     <li>
       <NavLink
         to={`/loans/${uuid}`}
-        className="relative flex overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md"
+        className="relative flex overflow-hidden rounded-md bg-white shadow-sm transition-shadow hover:shadow-md"
       >
-        <div
-          className={`absolute top-3 bottom-3 left-0 w-1 rounded-full ${STATUS_BAR_CLASS[status]}`}
-          aria-hidden
-        />
+        {status !== "paid" && (
+          <div
+            className={`absolute top-3 bottom-3 left-0 w-1 rounded-full ${STATUS_BAR_CLASS[status]}`}
+            aria-hidden
+          />
+        )}
         <div className="flex flex-1 items-center justify-between gap-3 p-4 pl-5">
           <div>
-            <p className="text-sm text-text/50 sm:text-base">
+            <p className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-text/80 sm:text-base">
               {formatDateTimeBR(loanDate)}
+              {!isPaid && openInstallments > 0 && (
+                <span>{openInstallmentsLabel}</span>
+              )}
+              {isPaid && (
+                <Check
+                  size={20}
+                  className="shrink-0 text-text/80"
+                  aria-label="Pago"
+                />
+              )}
             </p>
             <p className="text-base font-bold text-primary text-numeric sm:text-lg">
               {formatCentsToRealBRL(loanValue)}

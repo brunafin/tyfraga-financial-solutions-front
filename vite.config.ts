@@ -22,8 +22,8 @@ export default defineConfig({
         short_name: 'Turcoin',
         description: 'Aplicativo Turcoin',
 
-        theme_color: '#3F1B4C',
-        background_color: '#3F1B4C',
+        theme_color: '#232f5c',
+        background_color: '#232f5c',
 
         display: 'standalone',
         orientation: 'portrait',

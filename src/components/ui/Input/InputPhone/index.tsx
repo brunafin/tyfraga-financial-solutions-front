@@ -1,4 +1,5 @@
 import { Controller } from "react-hook-form";
+import { formatPhone } from "../../../../utils/formatPhone";
 
 type InputPhoneProps = {
   label: string;
@@ -6,20 +7,6 @@ type InputPhoneProps = {
   control: any;
   errors?: any;
   disabled?: boolean;
-};
-
-const formatPhone = (value: string) => {
-  const numbers = value.replace(/\D/g, "");
-
-  if (numbers.length <= 10) {
-    return numbers
-      .replace(/(\d{2})(\d)/, "($1) $2")
-      .replace(/(\d{4})(\d)/, "$1-$2");
-  }
-
-  return numbers
-    .replace(/(\d{2})(\d)/, "($1) $2")
-    .replace(/(\d{5})(\d)/, "$1-$2");
 };
 
 const InputPhone = ({
