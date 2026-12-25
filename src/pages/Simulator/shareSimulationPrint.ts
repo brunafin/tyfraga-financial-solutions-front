@@ -3,10 +3,19 @@ import { toBlob } from "html-to-image";
 export const captureSimulationPrint = async (element: HTMLElement) => {
     await document.fonts.ready;
 
+    const width = Math.ceil(element.getBoundingClientRect().width);
+    const height = Math.ceil(element.getBoundingClientRect().height);
+
     const blob = await toBlob(element, {
         backgroundColor: "#ffffff",
         pixelRatio: 2,
         cacheBust: true,
+        width,
+        height,
+        style: {
+            width: `${width}px`,
+            maxWidth: `${width}px`,
+        },
     });
 
     if (!blob) {

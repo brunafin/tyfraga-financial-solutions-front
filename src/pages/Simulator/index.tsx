@@ -834,7 +834,8 @@ const Simulator = () => {
 
                         <div
                             ref={fullscreenPrintRef}
-                            className="pointer-events-none fixed top-0 -left-[200vw] w-screen bg-white px-6 py-6"
+                            className="pointer-events-none fixed top-0 -left-[200vw] bg-white px-6 py-6"
+                            style={{ width: "100vw" }}
                             aria-hidden="true"
                         >
                             <SimulationResult

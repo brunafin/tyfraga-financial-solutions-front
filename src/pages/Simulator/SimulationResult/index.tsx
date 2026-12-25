@@ -33,17 +33,17 @@ const SimulationResult = ({
 }: SimulationResultProps) => {
     const rowGapClassName = comfortable ? "mt-3.5" : "mt-2";
     const labelClassName = comfortable
-        ? "text-sm text-text/70"
-        : "text-sm text-text/70 sm:text-base";
+        ? "shrink-0 whitespace-nowrap text-xs text-text/70"
+        : "shrink-0 whitespace-nowrap text-sm text-text/70 sm:text-base";
     const valueClassName = comfortable
-        ? "text-base font-bold text-primary text-numeric"
-        : "text-base text-primary text-numeric";
+        ? "shrink-0 whitespace-nowrap text-base font-bold text-primary text-numeric"
+        : "shrink-0 whitespace-nowrap text-base text-primary text-numeric";
     const tableHeadClassName = comfortable
-        ? "pb-3 text-sm font-medium text-text/70"
-        : "pb-2 text-sm font-medium text-text/70 sm:text-base";
+        ? "whitespace-nowrap pb-3 text-xs font-medium text-text/70"
+        : "whitespace-nowrap pb-2 text-sm font-medium text-text/70 sm:text-base";
     const tableCellClassName = comfortable
-        ? "py-3 text-sm text-primary"
-        : "py-2 text-sm text-primary sm:text-base";
+        ? "whitespace-nowrap py-3 text-sm text-primary"
+        : "whitespace-nowrap py-2 text-sm text-primary sm:text-base";
 
     return (
         <div className={`flex flex-col ${comfortable ? "gap-7" : "gap-4"}`}>
